@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trust Exchange Demo</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="join-screen" class="screen">
+    <div class="card join-card">
+      <h1>Trust Exchange Demo</h1>
+      <p class="subtitle">World Peace Strategy Game &mdash; trust mechanic prototype</p>
+      <input id="name-input" type="text" placeholder="Your name" maxlength="30" />
+      <button id="join-button">Join</button>
+      <p id="join-error" class="error"></p>
+    </div>
+  </div>
+
+  <div id="game-screen" class="screen hidden">
+    <header>
+      <h1>Trust Exchange Demo</h1>
+      <div id="my-country" class="my-country"></div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Players</h2>
+        <div id="players-list" class="players-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Trust tracker</h2>
+        <div id="trust-table-wrap">
+          <table id="trust-table"></table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Activity</h2>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Incoming offer modal -->
+  <div id="offer-modal" class="modal hidden">
+    <div class="modal-card">
+      <p id="offer-text"></p>
+      <div class="modal-buttons">
+        <button id="offer-accept">Accept &amp; reveal</button>
+        <button id="offer-decline" class="secondary">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
