@@ -122,9 +122,39 @@ main {
   display: grid;
   gap: 20px;
   grid-template-columns: 1fr;
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
   width: 100%;
+}
+
+.peace-banner {
+  margin: 0 24px;
+  background: var(--good);
+  color: #08140d;
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.hint {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin: 0 0 12px;
+}
+
+.peace-stats {
+  display: flex;
+  gap: 24px;
+  font-size: 0.95rem;
+}
+
+.peace-stats b { color: var(--accent); }
+
+.blocking-text {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin: 10px 0 0;
 }
 
 .panel {
@@ -181,26 +211,59 @@ main {
   font-size: 0.85rem;
 }
 
-table#trust-table {
+table.countries-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
-table#trust-table th, table#trust-table td {
+table.countries-table th, table.countries-table td {
   border: 1px solid var(--panel-border);
-  padding: 6px 10px;
+  padding: 6px 8px;
   text-align: center;
+  vertical-align: middle;
 }
 
-table#trust-table th {
+table.countries-table td:first-child, table.countries-table th:first-child {
+  text-align: left;
+}
+
+table.countries-table th {
   color: var(--text-dim);
   font-weight: 500;
+}
+
+.archetype {
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  text-transform: capitalize;
 }
 
 .trust-pos { color: var(--good); font-weight: 600; }
 .trust-neg { color: var(--bad); font-weight: 600; }
 .trust-zero { color: var(--text-dim); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin: 2px;
+}
+
+.badge.band-calm { background: rgba(76, 175, 125, 0.18); color: var(--good); }
+.badge.band-uneasy { background: rgba(224, 168, 77, 0.18); color: var(--warn); }
+.badge.band-angry { background: rgba(226, 96, 90, 0.18); color: var(--bad); }
+.badge.crisis-badge { background: rgba(224, 168, 77, 0.3); color: var(--warn); }
+
+.small-button {
+  width: auto;
+  display: block;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  margin: 2px 0;
+}
 
 .log {
   display: flex;
@@ -244,4 +307,43 @@ table#trust-table th {
   display: flex;
   gap: 10px;
   margin-top: 16px;
+}
+
+.modal-card h3 {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+}
+
+.field-label {
+  display: block;
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+#aid-type {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: #0e1218;
+  color: var(--text);
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.checkbox-label input {
+  width: auto;
+  margin-top: 2px;
 }

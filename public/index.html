@@ -9,8 +9,8 @@
 <body>
   <div id="join-screen" class="screen">
     <div class="card join-card">
-      <h1>Trust Exchange Demo</h1>
-      <p class="subtitle">World Peace Strategy Game &mdash; trust mechanic prototype</p>
+      <h1>World Peace Strategy Game</h1>
+      <p class="subtitle">Prototype: trust, aid, trade &amp; crisis mechanics</p>
       <input id="name-input" type="text" placeholder="Your name" maxlength="30" />
       <button id="join-button">Join</button>
       <p id="join-error" class="error"></p>
@@ -19,37 +19,70 @@
 
   <div id="game-screen" class="screen hidden">
     <header>
-      <h1>Trust Exchange Demo</h1>
+      <h1>World Peace Strategy Game</h1>
       <div id="my-country" class="my-country"></div>
     </header>
 
+    <div id="peace-banner" class="peace-banner hidden"></div>
+
     <main>
+      <section class="panel">
+        <h2>World progress</h2>
+        <div id="peace-progress" class="peace-progress"></div>
+      </section>
+
       <section class="panel">
         <h2>Players</h2>
         <div id="players-list" class="players-list"></div>
       </section>
 
       <section class="panel">
-        <h2>Trust tracker</h2>
-        <div id="trust-table-wrap">
-          <table id="trust-table"></table>
-        </div>
+        <h2>The world</h2>
+        <p class="hint">Act on any country, including ones nobody is playing. Trust exchanges (full reveal) only work between two human players.</p>
+        <div id="countries-list" class="countries-list"></div>
       </section>
 
       <section class="panel">
-        <h2>Activity</h2>
+        <h2>World activity</h2>
+        <div id="world-log" class="log"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Your activity</h2>
         <div id="log" class="log"></div>
       </section>
     </main>
   </div>
 
-  <!-- Incoming offer modal -->
+  <!-- Incoming trust exchange offer modal -->
   <div id="offer-modal" class="modal hidden">
     <div class="modal-card">
       <p id="offer-text"></p>
       <div class="modal-buttons">
         <button id="offer-accept">Accept &amp; reveal</button>
         <button id="offer-decline" class="secondary">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aid action modal -->
+  <div id="aid-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="aid-target-name"></h3>
+      <label class="field-label">Aid type</label>
+      <select id="aid-type">
+        <option value="emergency">Emergency relief (fast, works regardless of institutions)</option>
+        <option value="development">Development aid (bigger, needs stable institutions)</option>
+        <option value="debt_relief">Debt relief</option>
+        <option value="trade_access">Trade access</option>
+      </select>
+      <label class="checkbox-label">
+        <input type="checkbox" id="aid-conditional" />
+        Make it conditional (works if trust is already decent, backfires if not)
+      </label>
+      <div class="modal-buttons">
+        <button id="aid-send">Send aid</button>
+        <button id="aid-cancel" class="secondary">Cancel</button>
       </div>
     </div>
   </div>
